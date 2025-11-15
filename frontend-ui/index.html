@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Demo BFF • Arquitectura de Microservicios</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            background: #ffffff;
+            margin-top: 40px;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d3436;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #636e72;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        button {
+            background: #0984e3;
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            background: #076fbd;
+        }
+
+        .result-box {
+            background: #f1f2f6;
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            min-height: 140px;
+            font-family: Consolas, monospace;
+            white-space: pre-wrap;
+            color: #2d3436;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.08);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #95a5a6;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Demo BFF</h1>
+        <h2>Arquitectura con Microservicios + Backend for Frontend</h2>
+
+        <div class="button-group">
+            <button onclick="loadUsers()">Obtener Usuarios</button>
+            <button onclick="loadOrders()">Obtener Órdenes</button>
+        </div>
+
+        <div id="result" class="result-box">
+            Haz clic en un botón para consultar datos desde el BFF.
+        </div>
+
+        <footer>
+            Proyecto de demostración • FastAPI + Docker + Microservicios
+        </footer>
+    </div>
+
+    <script>
+        function loadUsers() {
+            fetch("/users")
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("result").innerText =
+                        JSON.stringify(data, null, 2);
+                })
+                .catch(err => {
+                    document.getElementById("result").innerText =
+                        "Error al obtener usuarios: " + err;
+                });
+        }
+
+        function loadOrders() {
+            fetch("/orders")
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("result").innerText =
+                        JSON.stringify(data, null, 2);
+                })
+                .catch(err => {
+                    document.getElementById("result").innerText =
+                        "Error al obtener órdenes: " + err;
+                });
+        }
+    </script>
+
+</body>
+</html>
